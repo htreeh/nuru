@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURU - 카테고리</title>
+
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/category.css">
+    <link rel="stylesheet" href="./css/wishlist-dialog.css">
+
+    <script src="jquery/jquery-1.12.3.js"></script>
+    <script src="jquery/category.js"></script>
+    <script src="jquery/header-search.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="top-banner">
+        <div class="banner-content">
+            <span class="banner-text active">NURU 회원가입 시 10% 할인쿠폰 지급</span>
+            <span class="banner-text">3만원 이상 구매 시 무료배송</span>
+            <span class="banner-text">신규 회원 첫 구매 5% 추가 적립</span>
+        </div>
+    </div>
+
+    <div id="wrap">
+        <header id="header">
+            <div class="gnb">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="./img/logo.svg" alt="느루 로고 이미지입니다.">
+                    </a>
+                </div>
+
+                <ul class="icon-gnb">
+                    <li>
+                        <div class="header-search">
+                            <button class="search-toggle" type="button" aria-label="검색창 열기">
+                                <img src="./img/search.png" alt="아이콘">
+                            </button>
+                            <input class="header-search-input" type="search" id="category-search" aria-label="검색어" placeholder="상품 검색">
+                        </div>
+
+                        <div class="gnb-r">
+                            <a href="like.html" class="like" aria-label="찜 목록">
+                                <img src="./img/like.svg" alt="아이콘">
+                                <b class="like-count" data-like-count aria-live="polite">0</b>
+                            </a>
+
+                            <div class="user-dropdown">
+                                <a href="login.html" class="user">
+                                    <img src="./img/user.svg" alt="유저">
+                                </a>
+                                <ul class="user-menu">
+                                    <li><a href="login.html">로그인</a></li>
+                                    <li><a href="login.html">회원가입</a></li>
+                                </ul>
+                            </div>
+
+                            <a href="cart.html" class="cart" aria-label="장바구니">
+                                <img src="./img/local_mall.svg" alt="아이콘">
+                                <b class="cart-count" data-cart-count aria-live="polite">0</b>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <main id="main">
+            <div class="category-page">
+                <div class="category-layout">
+
+                    <!-- 왼쪽: 필터 -->
+                    <aside class="category-filter">
+
+                        <div class="filter-section">
+                            <h3>카테고리</h3>
+
+                            <ul class="filter-list">
+                                <li>
+                                    <a href="category.html" class="filter-link active" data-category="all">전체</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=BEST" class="filter-link" data-category="BEST">BEST</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=NEW" class="filter-link" data-category="NEW">NEW</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=MADE" class="filter-link" data-category="MADE">MADE</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=SALE" class="filter-link" data-category="SALE">SALE</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=TOP" class="filter-link" data-category="TOP">TOP</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=BOTTOM" class="filter-link" data-category="BOTTOM">BOTTOM</a>
+                                </li>
+                                <li>
+                                    <a href="category.html?main=OUTER" class="filter-link" data-category="OUTER">OUTER</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="filter-section" id="sub-filter-section">
+                            <h3 class="sub-filter-heading">
+                                세부 카테고리
+
+                                <button type="button"
+                                    id="sub-filter-toggle"
+                                    aria-label="세부 카테고리 열기"
+                                    aria-expanded="false">
+                                    <span class="arrow"></span>
+                                </button>
+                            </h3>
+
+                            <ul class="filter-list" id="sub-filter-list" hidden></ul>
+                        </div>
+
+                    </aside>
+
+                    <!-- 오른쪽: 상품 목록 -->
+                    <div class="category-products">
+
+                        <!-- 상품 카테고리 및 정렬 -->
+                        <div class="category-toolbar">
+
+                            <div class="category-header">
+                                <h1 id="category-title">전체 상품</h1>
+                            </div>
+
+                            <div class="category-toolbar-right">
+                                <p id="category-count">총 0개</p>
+
+                                <div class="sort-bar">
+                                    <select id="sort-select" aria-label="정렬">
+                                        <option value="newest">최신순</option>
+                                        <option value="popular">인기순</option>
+                                        <option value="price-low">낮은 가격순</option>
+                                        <option value="price-high">높은 가격순</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- 상품 목록 -->
+                        <ul class="product-grid" id="product-grid" aria-label="상품 목록"></ul>
+
+                        <!-- 검색 결과 없음 -->
+                        <div class="no-results" id="no-results" hidden>
+                            <p>검색 결과가 없습니다.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 상품 데이터 (예시)
+        const products = [
+            {
+                id: 1,
+                name: "심볼 패치 크롭 반팔 티셔츠",
+                price: 56000,
+                oldPrice: 65000,
+                main: "TOP",
+                sub: "티셔츠",
+                img: "./img/pdp01/c-sum01.jpg",
+                link: "pdp01.html"
+            },
+            {
+                id: 2,
+                name: "빈티지 워싱 코튼 오버핏 자켓",
+                price: 39000,
+                oldPrice: 49000,
+                main: "OUTER",
+                sub: "자켓",
+                img: "./img/pdp02/c-sum01.jpg",
+                link: "pdp02.html"
+            }
+            // 필요한 만큼 상품 데이터 추가
+        ];
+    </script>
+</body>
+</html>

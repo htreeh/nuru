@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURU Instagram</title>
+
+    <link rel="stylesheet" href="./css/instagram.css">
+    <script src="./jquery/instagram.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="instagram-wrap">
+
+        <!-- 사이드 메뉴 -->
+        <aside class="insta-sidebar">
+
+            <a href="../index.html" class="insta-logo">
+                <img src="../img/instagram-logo.svg" alt="Instagram">
+            </a>
+
+            <nav class="insta-nav">
+                <a href="#" class="active">홈</a>
+                <a href="#">검색</a>
+                <a href="#">탐색</a>
+                <a href="#">릴스</a>
+                <a href="#">메시지</a>
+                <a href="#">알림</a>
+                <a href="#">프로필</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- 메인 콘텐츠 -->
+        <main class="insta-main">
+
+            <!-- 프로필 -->
+            <section class="insta-profile">
+
+                <div class="profile-image">
+                    <img src="../img/logo.svg" alt="NURU 프로필">
+                </div>
+
+                <div class="profile-info">
+
+                    <div class="profile-heading">
+                        <h1>nuru_official</h1>
+                        <button type="button">팔로우</button>
+                        <button type="button">메시지 보내기</button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <span><strong>12</strong> 게시물</span>
+                        <span><strong>1,280</strong> 팔로워</span>
+                        <span><strong>320</strong> 팔로잉</span>
+                    </div>
+
+                    <div class="profile-description">
+                        <strong>NURU | 느루</strong>
+                        <p>Quiet essentials for daily rituals.</p>
+                        <p>일상에 자연스럽게 스며드는 편안한 무드</p>
+                        <a href="../index.html">www.nuru.com</a>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 게시물 메뉴 -->
+            <nav class="insta-tabs">
+                <button type="button" class="active">게시물</button>
+                <button type="button">저장됨</button>
+                <button type="button">태그됨</button>
+            </nav>
+
+
+            <!-- 게시물 그리드 -->
+            <div class="insta-grid">
+
+                <article class="insta-post" data-post="1">
+                    <img src="./img/instagram/sum01.jpg" alt="NURU 게시물 1">
+                </article>
+
+                <article class="insta-post" data-post="2">
+                    <img src="./img/instagram/sum02.jpg" alt="NURU 게시물 2">
+                </article>
+
+                <article class="insta-post" data-post="3">
+                    <img src="./img/instagram/sum03.jpg" alt="NURU 게시물 3">
+                </article>
+
+                <article class="insta-post" data-post="4">
+                    <img src="./img/instagram/sum04.jpg" alt="NURU 게시물 4">
+                </article>
+
+                <article class="insta-post" data-post="5">
+                    <img src="./img/instagram/sum05.jpg" alt="NURU 게시물 5">
+                </article>
+
+                <article class="insta-post" data-post="6">
+                    <img src="./img/instagram/sum06.jpg" alt="NURU 게시물 6">
+                </article>
+
+                <article class="insta-post" data-post="7">
+                    <img src="./img/instagram/sum07.jpg" alt="NURU 게시물 7">
+                </article>
+
+                <article class="insta-post" data-post="8">
+                    <img src="./img/instagram/sum08.jpg" alt="NURU 게시물 8">
+                </article>
+
+                <article class="insta-post" data-post="9">
+                    <img src="./img/instagram/sum09.jpg" alt="NURU 게시물 9">
+                </article>
+
+                <article class="insta-post" data-post="10">
+                    <img src="./img/instagram/sum10.jpg" alt="NURU 게시물 10">
+                </article>
+
+                <article class="insta-post" data-post="11" data-type="carousel">
+                    <img src="./img/instagram/sum11.jpg" alt="NURU 게시물 11">
+                </article>
+
+                <article class="insta-post" data-post="12">
+                    <img src="./img/instagram/sum12.jpg" alt="NURU 게시물 12">
+                </article>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- 게시물 상세 모달 -->
+    <div class="insta-modal" id="insta-modal">
+
+        <div class="insta-modal-content">
+
+            <button type="button" class="insta-modal-close">×</button>
+
+            <!-- 게시물 이미지 -->
+            <div class="modal-image-wrap">
+                <button class="modal-prev">‹</button>
+                <img id="modal-image" src="" alt="">
+                <button class="modal-next">›</button>
+                <span class="modal-counter">1/1</span>
+            </div>
+
+            
+            <!-- 게시물 정보 -->
+            <div class="insta-modal-info">
+
+                <!-- 1. 계정명 -->
+                <div class="insta-modal-header">
+                    <strong>nuru_official</strong>
+                </div>
+
+                <!-- 2. 게시글 본문 -->
+                <div class="insta-modal-caption" id="modal-caption"></div>
+
+                <!-- 태그 + 날짜 -->
+                <div class="insta-modal-meta">
+                    <span class="insta-modal-tags" id="modal-tags"></span>
+                    <span class="insta-modal-date" id="modal-date"></span>
+                </div>
+
+                <!-- 3. 좋아요 + 댓글 -->
+                <div class="insta-modal-bottom">
+
+                    <div class="insta-modal-icons">
+                        <span>♡</span>
+                        <span>○</span>
+                        <span>➤</span>
+                    </div>
+
+                    <strong id="modal-likes"></strong>
+
+                </div>
+
+                <div class="insta-modal-comments" id="modal-comments"></div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+</body>
+</html>
