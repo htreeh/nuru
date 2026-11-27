@@ -1,0 +1,483 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #121212;
+    color: #f5f5f5;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+#instagram-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 사이드 메뉴 */
+.insta-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    padding: 35px 24px;
+    border-right: 1px solid #292929;
+    background: #121212;
+}
+
+.insta-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 5px;
+    color: #f5f5f5;
+    font-size: 22px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.insta-logo img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.insta-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.insta-nav a {
+    padding: 13px 10px;
+    color: #e5e5e5;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.insta-nav a.active {
+    font-weight: 700;
+}
+
+.insta-nav a:hover {
+    border-radius: 8px;
+    background: #252525;
+}
+
+
+/* 메인 */
+.insta-main {
+    width: calc(100% - 245px);
+    max-width: 1100px;
+    margin-left: max(245px, calc(245px + (100% - 245px - 1100px) / 2));
+    padding: 50px 40px;
+}
+/* 프로필 */
+.insta-profile {
+    display: flex;
+    align-items: center;
+    gap: 90px;
+    max-width: 750px;
+    margin: 0 auto 45px;
+    padding: 20px 0 40px;
+}
+
+.profile-image {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    border-radius: 50%;
+}
+
+.profile-image img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-heading h1 {
+    margin: 0 10px 0 0;
+    color: #f5f5f5;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.profile-heading button {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #303030;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-heading button:hover {
+    background: #414141;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 35px;
+    margin: 28px 0;
+    font-size: 14px;
+}
+
+.profile-stats strong {
+    font-weight: 700;
+}
+
+.profile-description {
+    color: #d0d0d0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.profile-description p {
+    margin: 2px 0;
+}
+
+.profile-description a {
+    color: #a9b8d0;
+    text-decoration: none;
+}
+
+/* 탭 */
+.insta-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+    border-top: 1px solid #303030;
+}
+
+.insta-tabs button {
+    padding: 18px 5px;
+    border: none;
+    border-top: 1px solid transparent;
+    background: none;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.insta-tabs button.active {
+    margin-top: -1px;
+    border-top: 1px solid #fff;
+    color: #fff;
+}
+
+/* 게시물 */
+.insta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.insta-post {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #222;
+    cursor: pointer;
+}
+
+.insta-post img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 게시물 종류 표시 */
+.post-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #fff;
+    font-size: 20px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+    pointer-events: none;
+}
+
+.carousel-indicator {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.video-indicator {
+    font-size: 17px;
+}
+
+/* 상세 모달 */
+.insta-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, .85);
+}
+
+.insta-modal-content {
+    position: relative;
+    display: flex;
+    width: 900px;
+    max-width: 95vw;
+    height: 600px;
+    max-height: 90vh;
+    background: #1c1c1c;
+    color: #f5f5f5;
+}
+
+/* 모달 이미지 */
+.modal-image-wrap {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+}
+
+.modal-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 이미지 이전 / 다음 */
+.modal-prev,
+.modal-next {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+    color: #222;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-prev {
+    left: 12px;
+}
+
+.modal-next {
+    right: 12px;
+}
+
+.modal-counter {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    padding: 5px 9px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    font-size: 11px;
+}
+
+/* 모달 닫기 */
+.insta-modal-close {
+    position: absolute;
+    top: -35px;
+    right: -5px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* 모달 오른쪽 정보 */
+.insta-modal-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* 1. 계정 영역 */
+.insta-modal-header {
+    flex-shrink: 0;
+    padding: 18px;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+/* 2. 게시글 본문 */
+.insta-modal-caption {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 태그 + 날짜 */
+.insta-modal-meta {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+}
+
+.insta-modal-tags {
+    color: #8FC0E8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.insta-modal-date {
+    flex-shrink: 0;
+    color: #888;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* 3. 좋아요 + 댓글 */
+.insta-modal-bottom {
+    flex-shrink: 0;
+    padding: 14px 18px 8px;
+    border-top: 1px solid #333;
+}
+
+.insta-modal-icons {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 7px;
+    font-size: 21px;
+}
+
+.insta-modal-bottom strong {
+    font-size: 12px;
+}
+
+.insta-modal-comments {
+    flex-shrink: 0;
+    max-height: 95px;
+    overflow-y: auto;
+    padding: 0 18px 15px;
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.insta-modal-comments p {
+    margin: 5px 0;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+
+    .insta-sidebar {
+        display: none;
+    }
+
+    .insta-main {
+        margin-left: 0;
+        padding: 25px 12px;
+    }
+
+    .insta-profile {
+        gap: 20px;
+        padding: 10px 5px 25px;
+    }
+
+    .profile-image {
+        width: 85px;
+        height: 85px;
+    }
+
+    .profile-heading h1 {
+        width: 100%;
+        font-size: 17px;
+    }
+
+    .profile-heading button {
+        font-size: 11px;
+    }
+
+    .profile-stats {
+        gap: 12px;
+        margin: 15px 0;
+        font-size: 11px;
+    }
+
+    .profile-description {
+        font-size: 11px;
+    }
+
+    .insta-tabs {
+        gap: 35px;
+    }
+
+    .insta-modal {
+        padding: 15px;
+    }
+
+    .insta-modal-content {
+        width: 100%;
+        height: auto;
+        max-height: 90vh;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .modal-image-wrap {
+        width: 100%;
+        height: 55vw;
+        min-height: 220px;
+    }
+
+    .insta-modal-info {
+        min-height: 350px;
+    }
+
+    .insta-modal-caption {
+        min-height: 120px;
+    }
+}
+.insta-link {
+    color: #8FC0E8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.insta-link:hover {
+    text-decoration: underline;
+}
