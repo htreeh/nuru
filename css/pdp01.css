@@ -1704,5 +1704,8 @@
             bottom: 24px;
         }
     }
+    .nav > ul > li:first-child > a {
+        color: #8FC0E8;
+    }
     
     

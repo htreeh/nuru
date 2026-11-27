@@ -261,20 +261,20 @@
 
     var myReviews = [
       { rating: 5, color: '데님', size: 'FREE', author: '이**님',
-        text: '옷 너무 귀여워요ㅠㅠ 글씨 포인트도 힙하고 촉감도 부들부들해서 다른 컬러도 살까 고민 중입니다!',
-        photos: ['./img/pdp01/rm-sum01.jpg', './img/pdp01/rm-sum02.jpg'] },
-      { rating: 5, color: '베이지',   size: 'FREE', author: '김**님',
-        text: '흰색이라 비칠까 봐 걱정했는데 생각보다 괜찮고 기장도 딱 예쁩니다 잘 입을게요!',
-        photos: ['./img/pdp01/rm-sum03.jpg'] },
+        text: '옷 너무 귀여워요ㅠㅠ 박음질도 튼튼하고 촉감도 까슬거리지 않아 다른 컬러도 살까 고민 중입니다!',
+        photos: ['./img/pdp02/rm-sum01.jpg', './img/pdp02/rm-sum02.jpg'] },
+      { rating: 5, color: '데님',   size: 'FREE', author: '김**님',
+        text: '색이 많이 진할까봐 걱정했는데 생각보다 괜찮고 기장도 딱 예쁩니다 잘 입을게요!',
+        photos: ['./img/pdp02/rm-sum03.jpg', './img/pdp02/rm-sum04.jpg'] },
       { rating: 4, color: '데님',   size: 'FREE', author: '박**님',
         text: '화면이랑 실물이랑 똑같아요! 사이즈도 여유롭고 편해서 요즘 이것만 입고 다니는 중 ㅎㅎ',
-        photos: ['./img/pdp01/rm-sum04.jpg'] },
-      { rating: 5, color: '데님',   size: 'FREE', author: '신**님',
-        text: '핑크색 완전 웜쿨 안 가리고 예쁜 핑크라 맘에 들어요 핏도 딱 원하던 거라 자주 입을듯!',
-        photos: ['./img/pdp01/rm-sum05.jpg'] },
+        photos: [] },
+      { rating: 5, color: '베이지',   size: 'FREE', author: '신**님',
+        text: '예쁜 베이지라 맘에 들어요 핏도 딱 원하던 거라 자주 입을듯!',
+        photos: [] },
       { rating: 4, color: '베이지',   size: 'FREE', author: '안**님',
         text: '배송 빨라서 좋고 옷 재질도 탄탄하니 가격 대비 만족합니다 청바지에 입기 딱이에요~',
-        photos: ['./img/pdp01/rm-sum06.jpg', './img/pdp01/rm-sum07.jpg'] }
+        photos: [] }
     ];
     // 상세리뷰 5가지 자체수정_아래 쿼리로 다른 옵션이 들어가도 보정됨
 
