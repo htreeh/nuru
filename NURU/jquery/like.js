@@ -5,7 +5,7 @@
 // 하트 버튼 : class="like-btn" 이 달린 버튼 (안은 비워두면 하트 SVG가 자동으로 들어감)
 // 상품 정보 : 하트 버튼을 포함한 요소에 data-id / data-brand / data-name /
 //            data-old / data-price / data-img / data-link / data-colors 를 적어둠
-//            (data-id 는 상품마다 겹치지 않아야 합니다!)
+//            (같은 상품은 동일한 data-id, 서로 다른 상품은 고유한 data-id 사용)
 // 찜 목록   : <ul id="wishlist-grid"> 가 있는 페이지에서는 저장된 상품을 자동으로 그려줌
 // =====================================================
 (function () {
@@ -65,16 +65,41 @@
     }
 
     /* 찜 추가/해제 (추가되면 true, 해제되면 false) */
-    function toggle(item) {
-        var list = read();
-        var i = indexOf(list, item.id);
-        if (i > -1) {
-            list.splice(i, 1);
+    function toggle(item, btn) {
+    var list = read();
+    var i = indexOf(list, item.id);
+
+    // 현재 누른 버튼만 변경
+    var isPressed = btn.getAttribute('aria-pressed') === 'true';
+    var nextState = !isPressed;
+
+    btn.setAttribute('aria-pressed', String(nextState));
+    btn.setAttribute('aria-label', nextState ? '찜 해제' : '찜하기');
+
+    if (nextState) {
+            // 이미 저장된 상품이면 추가하지 않음
+            if (i === -1) {
+                list.unshift(item);
+            }
         } else {
-            list.unshift(item);            // 최근에 찜한 상품이 맨 앞
+            // 같은 상품을 표시하는 다른 하트가 켜져 있는지 확인
+            var otherPressed = Array.from(
+                document.querySelectorAll('.like-btn[aria-pressed="true"]')
+            ).some(function(otherBtn) {
+                if (otherBtn === btn) return false;
+
+                var otherCard = otherBtn.closest('[data-id]');
+                return otherCard && otherCard.dataset.id === item.id;
+            });
+
+            // 다른 하트도 켜져 있다면 찜 목록 유지
+            if (!otherPressed && i > -1) {
+                list.splice(i, 1);
+            }
         }
+
         write(list);
-        return i === -1;
+        return nextState;
     }
 
     /* ---------- 화면 반영 ---------- */
@@ -86,16 +111,6 @@
 
     function paint() {
         var wishlist = read();
-        var productIds = wishlist.map(function (p) { return p.id; });
-
-        document.querySelectorAll('.like-btn').forEach(function (btn) {
-            var card = btn.closest('[data-id]');
-            if (!card) return;
-            var on = productIds.indexOf(card.dataset.id) > -1;
-
-            btn.setAttribute('aria-pressed', String(on));
-            btn.setAttribute('aria-label', on ? '찜 해제' : '찜하기');
-        });
 
         document.querySelectorAll('[data-like-count]').forEach(function (el) {
             el.textContent = wishlist.length;
@@ -109,8 +124,8 @@
         return '<li class="card" data-id="' + esc(p.id) + '">' +
             '<div class="card-photo">' +
                 '<a href="' + esc(p.link) + '"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '"></a>' +
-                '<button type="button" class="like-btn"></button>' +
-            '</div>' +
+        '<button type="button" class="like-btn" aria-pressed="true" aria-label="찜 해제"></button>' +
+                '</div>' +
             '<span class="card-brand">' + esc(p.brand) + '</span>' +
             '<div class="card-colors">' + colors + '</div>' +
             '<span class="card-name">' + esc(p.name) + '</span>' +
@@ -172,15 +187,24 @@
     document.addEventListener('click', function (e) {
         var btn = e.target.closest('.like-btn');
         if (!btn) {
-            if (e.target.closest('#like-reset')) { write([]); refresh(); }
-            return;
+        if (e.target.closest('#like-reset')) {
+            write([]);
+
+            document.querySelectorAll('.like-btn').forEach(function(btn) {
+                btn.setAttribute('aria-pressed', 'false');
+                btn.setAttribute('aria-label', '찜하기');
+            });
+
+            refresh();
         }
+        return;
+    }
         e.preventDefault();
         e.stopPropagation();
         var card = btn.closest('[data-id]');
         if (!card) return;
 
-        var added = toggle(readCard(card));
+        var added = toggle(readCard(card), btn);
         refresh();
         if (added) {
             showAddedToast();
