@@ -4,104 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>찜</title>
+    <script src="jquery/jquery-1.12.3.js"></script>
+    <script src="jquery/common.js"></script>
     <link rel="stylesheet" href="./css/like.css">
+    <link rel="stylesheet" href="./css/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-top">
-            <a class="logo" href="index.html"><img src="./img/logo.svg" alt="NURU 홈"></a>
-            <div class="header-tools">
-                <img src="./img/search.png" alt="">
-                <input type="search" aria-label="검색어" placeholder="검색어를 입력해주세요.">
-                <a href="like.html" class="like" aria-label="찜 목록">
-                    <img src="./img/like.svg" alt="아이콘">
-                    <b class="like-count" data-like-count aria-live="polite">0</b>
-                </a>
-                <a href="cart.html" class="cart" aria-label="장바구니">
-                    <img src="./img/local_mall.svg" alt="아이콘">
-                    <b class="cart-count" data-cart-count aria-live="polite">0</b>
-                </a>
-            </div>
-        </div>
-        <nav class="nav">
-                <ul>
-                    <li><a href="#">BEST</a>
-                        <ul class="subm">
-                            <li><a href="#">블라우스</a></li>
-                            <li><a href="#">팬츠</a></li>
-                            <li><a href="#">스커트</a></li>
-                            <li><a href="#">원피스</a></li>
-                            <li><a href="#">니트</a></li>
-                            <li><a href="#">아우터</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">NEW</a>
-                        <ul class="subm">
-                            <li><a href="#">블라우스</a></li>
-                            <li><a href="#">니트</a></li>
-                            <li><a href="#">아우터</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">MADE</a>
-                        <ul class="subm">
-                            <li><a href="#">셔츠</a></li>
-                            <li><a href="#">니트</a></li>
-                            <li><a href="#">아우터</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">SALE</a>
-                        <ul class="subm">
-                            <li><a href="#">데님</a></li>
-                            <li><a href="#">민소매</a></li>
-                            <li><a href="#">티셔츠</a></li>
-                            <li><a href="#">트레이닝</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">TOP</a>
-                        <ul class="subm">
-                            <li><a href="#">티셔츠</a></li>
-                            <li><a href="#">셔츠</a></li>
-                            <li><a href="#">블라우스</a></li>
-                            <li><a href="#">민소매</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">BOTTOM</a>
-                        <ul class="subm">
-                            <li><a href="#">슬랙스</a></li>
-                            <li><a href="#">데님</a></li>
-                            <li><a href="#">트레이닝</a></li>
-                            <li><a href="#">미니&롱</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#"><span class="knit">KNIT</span></a>
-                        <ul class="subm">
-                            <li><a href="#">가디건</a></li>
-                            <li><a href="#">베스트</a></li>
-                            <li><a href="#">니트</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a href="#">OUTER</a>
-                        <ul class="subm">
-                            <li><a href="#">코트</a></li>
-                            <li><a href="#">자켓</a></li>
-                            <li><a href="#">패딩</a></li>
-                        </ul>
-                    </li>
-
-                </ul>
-            </nav>
-            <!-- //메인메뉴 -->
-    </header>
+    <div id="header-container"></div>
+    <div id="nav-container"></div>
 
     <main class="page">
         <h1 class="wish-title">LIKE COMMUITE <span>총 <b data-like-count>0</b>개</span></h1>
