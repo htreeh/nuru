@@ -1,5 +1,5 @@
 
-<nav class="nav">
+<nav class="nav" id="mobile-category-nav" aria-label="상품 카테고리">
     <ul>
         <li><a href="category.html?main=BEST" style="color: #8FC0E8;">BEST</a>
         <ul class="subm">
@@ -58,6 +58,33 @@
                 <li><a href="category.html?main=OUTER&sub=패딩">패딩</a></li>
                 <li><a href="category.html?main=OUTER&sub=가디건">가디건</a></li>
             </ul>
+        </li>
+    </ul>
+
+    <ul class="mobile-nav-tools" aria-label="회원 메뉴">
+        <li>
+            <a class="mobile-nav-tool" href="like.html" aria-label="찜 목록">
+                <span class="mobile-nav-tool__icon">
+                    <img src="./img/like.svg" alt="">
+                    <b class="mobile-nav-tool__count" data-like-count aria-live="polite">0</b>
+                </span>
+                <span>찜</span>
+            </a>
+        </li>
+        <li>
+            <a class="mobile-nav-tool" href="login.html">
+                <span class="mobile-nav-tool__icon"><img src="./img/user.svg" alt=""></span>
+                <span>로그인</span>
+            </a>
+        </li>
+        <li>
+            <a class="mobile-nav-tool" href="cart.html" aria-label="장바구니">
+                <span class="mobile-nav-tool__icon">
+                    <img src="./img/local_mall.svg" alt="">
+                    <b class="mobile-nav-tool__count" data-cart-count aria-live="polite">0</b>
+                </span>
+                <span>장바구니</span>
+            </a>
         </li>
     </ul>
 </nav>

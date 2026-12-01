@@ -8,9 +8,11 @@
     <script src="jquery/common.js"></script>
     <link rel="stylesheet" href="./css/like.css">
     <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/footer.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/responsive.css">
 </head>
 <body>
     <div id="header-container"></div>
@@ -22,34 +24,48 @@
         <p class="empty" id="wishlist-empty" hidden>찜한 상품이 없습니다.<br>상품의 하트를 눌러 찜 목록에 담아보세요.</p>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="index.html"><img src="./img/logo.svg" alt="NURU"></a>
-                <p>QUIET ESSENTIALS FOR DAILY RITUALS.</p>
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="./img/logo.svg" alt="NURU 로고" loading="lazy">
+                    <p>Quiet essentials for daily rituals.</p>
+                </div>
+                <div class="footer-social" aria-label="소셜 링크">
+                    <a href="instagram.html">Instagram</a>
+                    <a href="https://open.kakao.com/o/sNT7nKQi">KakaoTalk</a>
+                </div>
             </div>
-            <div class="footer-social"><a href="#">Instagram</a><a href="#">KakaoTalk</a></div>
-        </div>
-        <div class="footer-columns">
-            <section>
-                <h2>CUSTOMER CENTER</h2>
-                <p>카카오톡 채널톡 (24시간 운영)</p>
-                <p>상담시간 PM 09:00 - PM 18:00 (월-금)</p>
-                <p>토요일, 일요일, 공휴일 OFF</p>
-            </section>
-            <section>
-                <h2>RETURN ADDRESS</h2>
-                <p>서울특별시 성동구 연무장길 77, 3층 (성수동)</p>
-                <p>택배를 접수하기 전 채널톡 또는 전화로 접수를 우선적으로 부탁드립니다.</p>
-            </section>
-            <section>
-                <h2>COMPANY PROFILE</h2>
-                <p>상호명: (주) NURU</p>
-                <p>사업장 주소: 서울특별시 성동구 연무장길 77, 3층 (성수동)</p>
-                <p>사업자 등록번호: 120-88-01924</p>
-                <p>통신판매업 신고: 제 2026-서울성동-0123 호</p>
-                <p>대표번호: 02-555-2783</p>
-            </section>
+
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h3>CUSTOMER CENTER</h3>
+                    <ul>
+                        <li>카카오톡 채널톡 (24시간 운영)</a></li>
+                        <li>상담시간 PM 09:00 - PM 18:00 (월-금)</a></li>
+                        <li>토요일, 일요일, 공휴일 OFF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>RETURN ADRESS</h3>
+                    <ul>
+                        <li>서울특별시 성동구 연무장길 77, 3층 (성수동)</a></li>
+                        <li>택배를 접수하기 전 채널톡또는 전화로 접수를
+                            우선적으로 부탁드립니다.</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>COMPANY PROFILE</h3>
+                    <ul>
+                        <li>상호명: (주) NURU</li>
+                        <li>사업장 주소: 서울특별시 성동구 연무장길 77, 3층 (성수동)</li>
+                        <li>사업자 등록번호: 120-88-01924</li>
+                        <li>통신판매업 신고: 제 2026-서울성동-0123 호</li>
+                        <li>대표번호: 02-555-2783</li>
+                    </ul>
+                </div>
+
+            </div>
         </div>
     </footer>
 

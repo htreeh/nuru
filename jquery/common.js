@@ -1,5 +1,50 @@
 // 공통 헤더와 네비게이션 로드
 document.addEventListener('DOMContentLoaded', function() {
+    function setMobileMenuOpen(isOpen) {
+        document.body.classList.toggle('mobile-nav-open', isOpen);
+        document.querySelectorAll('.mobile-menu-toggle').forEach(function(toggle) {
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.setAttribute('aria-label', isOpen ? '카테고리 메뉴 닫기' : '카테고리 메뉴 열기');
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const target = event.target;
+        if (!(target instanceof Element)) {
+            return;
+        }
+
+        const toggle = target.closest('.mobile-menu-toggle');
+
+        if (toggle) {
+            setMobileMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+            return;
+        }
+
+        if (target.closest('.nav a')) {
+            setMobileMenuOpen(false);
+            return;
+        }
+
+        if (
+            document.body.classList.contains('mobile-nav-open') &&
+            !target.closest('.nav') &&
+            !target.closest('.mobile-menu-toggle')
+        ) {
+            setMobileMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && document.body.classList.contains('mobile-nav-open')) {
+            setMobileMenuOpen(false);
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (toggle) {
+                toggle.focus();
+            }
+        }
+    });
+
     // 헤더 로드
     const headerContainer = document.getElementById('header-container');
     if (headerContainer) {

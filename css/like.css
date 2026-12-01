@@ -83,6 +83,19 @@
         background: #dedede;
         color: #333;
         font-size: 12px;
+        font-family: 'Noto Sans KR', sans-serif;
+    }
+    .header-tools input::placeholder {
+        color: #666;
+        opacity: 1;
+        font-family: 'Noto Sans KR', sans-serif;
+        font-size: 12px;
+    }
+    .header-search-input::placeholder {
+        color: #666;
+        opacity: 1;
+        font-family: 'Noto Sans KR', sans-serif;
+        font-size: 12px;
     }
     .nav {
         position: relative;

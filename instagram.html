@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/responsive.css">
 </head>
 
 <body>
@@ -21,7 +22,7 @@
         <!-- 사이드 메뉴 -->
         <aside class="insta-sidebar">
 
-            <a href="../index.html" class="insta-logo">
+            <a href="#" class="insta-logo">
                 <img src="../img/instagram-logo.svg" alt="Instagram">
             </a>
 
@@ -81,22 +82,10 @@
                 <button type="button">태그됨</button>
             </nav>
 
-
             <!-- 게시물 그리드 -->
             <div class="insta-grid">
 
-                <article class="insta-post" data-post="1">
-                    <img src="./img/instagram/sum01.jpg" alt="NURU 게시물 1">
-                </article>
-
-                <article class="insta-post" data-post="2">
-                    <img src="./img/instagram/sum02.jpg" alt="NURU 게시물 2">
-                </article>
-
-                <article class="insta-post" data-post="3">
-                    <img src="./img/instagram/sum03.jpg" alt="NURU 게시물 3">
-                </article>
-
+                <!-- 첫 번째 줄 -->
                 <article class="insta-post" data-post="4">
                     <img src="./img/instagram/sum04.jpg" alt="NURU 게시물 4">
                 </article>
@@ -109,6 +98,20 @@
                     <img src="./img/instagram/sum06.jpg" alt="NURU 게시물 6">
                 </article>
 
+                <!-- 두 번째 줄 -->
+                <article class="insta-post" data-post="1">
+                    <img src="./img/instagram/sum01.jpg" alt="NURU 게시물 1">
+                </article>
+
+                <article class="insta-post" data-post="2">
+                    <img src="./img/instagram/sum02.jpg" alt="NURU 게시물 2">
+                </article>
+
+                <article class="insta-post" data-post="3">
+                    <img src="./img/instagram/sum03.jpg" alt="NURU 게시물 3">
+                </article>
+
+                <!-- 세 번째 줄 -->
                 <article class="insta-post" data-post="7">
                     <img src="./img/instagram/sum07.jpg" alt="NURU 게시물 7">
                 </article>
@@ -121,11 +124,12 @@
                     <img src="./img/instagram/sum09.jpg" alt="NURU 게시물 9">
                 </article>
 
+                <!-- 네 번째 줄 -->
                 <article class="insta-post" data-post="10">
                     <img src="./img/instagram/sum10.jpg" alt="NURU 게시물 10">
                 </article>
 
-                <article class="insta-post" data-post="11" data-type="carousel">
+                <article class="insta-post" data-post="11">
                     <img src="./img/instagram/sum11.jpg" alt="NURU 게시물 11">
                 </article>
 
@@ -134,6 +138,7 @@
                 </article>
 
             </div>
+
 
         </main>
 
@@ -151,6 +156,8 @@
             <div class="modal-image-wrap">
                 <button class="modal-prev">‹</button>
                 <img id="modal-image" src="" alt="">
+                <video id="modal-video" autoplay muted loop playsinline
+                        style="display: none;"></video>
                 <button class="modal-next">›</button>
                 <span class="modal-counter">1/1</span>
             </div>

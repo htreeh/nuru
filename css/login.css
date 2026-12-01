@@ -63,7 +63,7 @@ html {
         gap: 6px;
     }
     .search-toggle {
-        margin-left: 100px;
+        margin-left: 0;
         position: relative;
         z-index: 1;
         display: flex;
@@ -75,6 +75,9 @@ html {
         border: 0;
         background: transparent;
         cursor: pointer;
+    }
+    .nav {
+        margin-top: -50px;
     }
     .search-toggle img {
         display: flex;
@@ -114,15 +117,20 @@ html {
         color: #7A7A7A;
     }
     #contents {
+        position: relative;
         display: flex;
-        margin: 0 auto;
+        margin: 88px auto 0;
         width: 800px;
         height: 540px;
         font-size: 14px;
     }
     #contents h1 {
-        margin-left: 50px;
+        position: absolute;
+        top: 0;
+        left: 19px;
+        margin: 0;
         font-family: 'Noto Sans KR', sans-serif;
+        font-size: 20px;
         font-weight: 300;
     }
     #contents span {
@@ -133,7 +141,7 @@ html {
     }
     .login-span {
         margin-top: 100px;
-        margin-left: -130px;
+        margin-left: 0;
     }
     .login-span span {
         color: #B8B8B8;

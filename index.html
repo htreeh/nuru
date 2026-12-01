@@ -5,15 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NURU</title>
     <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/footer.css">
     <link rel="stylesheet" href="./css/wishlist-dialog.css">
     <script src="jquery/jquery-1.12.3.js"></script>
+    <script src="jquery/common.js"></script>
     <script src="jquery/main.js"></script>
     <script src="jquery/header-search.js"></script>
-    
+    <script src="jquery/promo-banner.js"></script>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/responsive.css">
 
 </head>
 <body>
@@ -33,6 +37,11 @@
                             <img src="./img/logo.svg" alt="느루 로고 이미지입니다.">
                         </a>
                     </div>
+                    <button class="mobile-menu-toggle" type="button" aria-label="카테고리 메뉴 열기" aria-expanded="false" aria-controls="mobile-category-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
 
                     <ul class="icon-gnb">
                         <li>
@@ -70,7 +79,7 @@
 
             </div>
             
-            <nav class="nav">
+            <nav class="nav" id="mobile-category-nav" aria-label="상품 카테고리">
                 <ul>
                     <li><a href="category.html?main=BEST">BEST</a>
                         <ul class="subm">
@@ -132,6 +141,32 @@
                     </li>
 
                 </ul>
+                <ul class="mobile-nav-tools" aria-label="회원 메뉴">
+                    <li>
+                        <a class="mobile-nav-tool" href="like.html" aria-label="찜 목록">
+                            <span class="mobile-nav-tool__icon">
+                                <img src="./img/like.svg" alt="">
+                                <b class="mobile-nav-tool__count" data-like-count aria-live="polite">0</b>
+                            </span>
+                            <span>찜</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="mobile-nav-tool" href="login.html">
+                            <span class="mobile-nav-tool__icon"><img src="./img/user.svg" alt=""></span>
+                            <span>로그인</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="mobile-nav-tool" href="cart.html" aria-label="장바구니">
+                            <span class="mobile-nav-tool__icon">
+                                <img src="./img/local_mall.svg" alt="">
+                                <b class="mobile-nav-tool__count" data-cart-count aria-live="polite">0</b>
+                            </span>
+                            <span>장바구니</span>
+                        </a>
+                    </li>
+                </ul>
             </nav>
             <!-- //메인메뉴 -->
         
@@ -142,23 +177,45 @@
             <div class="sliderwrap">
                 <div class="slider-track">
                     <div class="slider-slide is-active" aria-hidden="false">
-                        <a href="category.html?collection=banner01">
-                            <img src="./img/main_banner_01.jpg" alt="느루 큐레이티드 아카이브 배너">
-                        </a>
+                        <div class="main-banner-image">
+                            <img src="./img/main_banner_01.jpg" alt="느루 데일리 레이어 컬렉션">
+
+                            <div class="main-banner-copy">
+                                <p class="main-banner-brand">NURU <span>/</span> 2026 COLLECTION</p>
+                                <p class="main-banner-title">DAILY LAYER<br>NOW MOOD.</p>
+                                <p class="main-banner-subtitle">SOFT KNIT LAYER FOR EVERYDAY</p>
+                                <a href="category.html?collection=banner01" class="main-banner-link">DISCOVER MORE →</a>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="slider-slide slider-slide--portrait" aria-hidden="true">
-                        <a href="category.html?collection=banner02">
-                            <img src="./img/main_banner_02.jpg" alt="느루 스타일 배너">
-                        </a>
+                        <div class="main-banner-image">
+                            <img src="./img/main_banner_02.jpg" alt="느루 모던 클래식 컬렉션">
+
+                            <div class="main-banner-copy">
+                                <p class="main-banner-brand">NURU <span>/</span> 2026 COLLECTION</p>
+                                <p class="main-banner-title">CHIC LAYER<br>SHARP EDIT.</p>
+                                <p class="main-banner-subtitle">CLASSIC PIECES FOR YOUR DAILY LOOK</p>
+                                <a href="category.html?collection=banner03" class="main-banner-link">DISCOVER MORE →</a>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="slider-slide" aria-hidden="true">
-                        <a href="category.html?collection=banner03">
-                            <img src="./img/main_banner_03.jpg" alt="느루 큐레이티드 아카이브 배너">
-                        </a>
+                        <div class="main-banner-image">
+                            <img src="./img/main_banner_03.jpg" alt="느루 뉴 컬렉션">
+
+                            <div class="main-banner-copy">
+                                <p class="main-banner-brand">NURU <span>/</span> 2026 COLLECTION</p>
+                                <p class="main-banner-title">MODERN CLASSIC<br>TIMELESS STYLE.</p>
+                                <p class="main-banner-subtitle">EXPLORE THE NEW COLLECTION</p>
+                                <a href="category.html?collection=banner02" class="main-banner-link">DISCOVER MORE →</a>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                    
+            </div>
             </div>
             <button type="button" class="slider-arrow slider-prev" aria-label="이전 배너">‹</button>
             <button type="button" class="slider-arrow slider-next" aria-label="다음 배너">›</button>
@@ -274,7 +331,7 @@
                 </header>
                 <div class="lookbook-layout">
                     <a class="lookbook-feature" href="#">
-                        <img src="./img/main_banner.jpg" alt="느루 룩북 메인 스타일" loading="lazy">
+                        <img src="./img/lookbook_md.jpg" alt="느루 룩북 메인 스타일" loading="lazy">
                     </a>
                     <div class="lookbook-editor">
                         <div class="lookbook-copy">
@@ -431,5 +488,46 @@
     <script src="jquery/like.js"></script>
     <script src="jquery/cart.js"></script>
     <script src="jquery/search-modal.js"></script>
+    <!-- 프로모션 배너 -->
+<div class="promo-banner" id="promo-banner">
+    <button type="button" class="promo-close" aria-label="배너 닫기">×</button>
+    <div class="promo-viewport">
+        <div class="promo-track">
+
+            <a href="login.html" class="promo-slide">
+                <span class="promo-number">SPECIAL OFFER 01</span>
+                <strong>WELCOME TO NURU 10% OFF</strong>
+                <span>신규 회원을 위한 특별한 혜택</span>
+            </a>
+
+            <a href="index.html" class="promo-slide">
+                <span class="promo-number">SPECIAL OFFER 02</span>
+                <strong>NEW COLLECTION</strong>
+                <span>첫 구매 5% 추가 & 적립 3만 원 이상 무료배송</span>
+            </a>
+
+            <a href="category.html" class="promo-slide">
+                <span class="promo-number">SPECIAL OFFER 03</span>
+                <strong>REVIEW EVENT</strong>
+                <span>소중한 착용 후기를 남겨주세요</span>
+            </a>
+
+            <a href="instagram.html" class="promo-slide">
+                <span class="promo-number">PROMOTION 04</span>
+                <strong>FOLLOW NURU</strong>
+                <span>이제 느루를 인스타그램에서 만나요</span>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="promo-bottom">
+        <span class="promo-count">01 / 04</span>
+        <div class="promo-controls">
+            <button type="button" class="promo-prev" aria-label="이전 배너">‹</button>
+            <button type="button" class="promo-next" aria-label="다음 배너">›</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

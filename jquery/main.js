@@ -1,5 +1,6 @@
 
 $(function(){
+
     // =====================================================
     // TOP BANNER TEXT ROTATION
     // =====================================================
@@ -22,8 +23,6 @@ $(function(){
     // HEADER SCROLL EFFECT
     // =====================================================
     let header = $('#header');
-    let topBanner = $('#top-banner');
-    let topBannerHeight = topBanner.length > 0 ? topBanner.outerHeight() : 0;
     let slider = $('#slider');
     let subM = $('#sub-m');
 
@@ -32,7 +31,7 @@ $(function(){
 
         let sliderBottom = slider.length > 0
             ? slider.offset().top + slider.outerHeight()
-            : topBannerHeight;
+            : 0;
 
         if (scrollTop >= sliderBottom) {
             header.addClass('fixed');
@@ -62,69 +61,87 @@ $(function(){
         let track = mainSlider.querySelector('.slider-track');
         let slides = Array.from(mainSlider.querySelectorAll('.slider-slide'));
         let dots = Array.from(mainSlider.querySelectorAll('.slider-dot'));
+        let previous = mainSlider.querySelector('.slider-prev');
+        let next = mainSlider.querySelector('.slider-next');
+
         let currentSlide = 0;
         let autoplayTimer;
         let reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function showSlide(index) {
-            currentSlide = (index + slides.length) % slides.length;
-            track.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
+        if (track && slides.length > 0) {
 
-            slides.forEach(function(slide, slideIndex){
-                let isActive = slideIndex === currentSlide;
-                slide.classList.toggle('is-active', isActive);
-                slide.setAttribute('aria-hidden', String(!isActive));
-            });
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                track.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
 
-            dots.forEach(function(dot, dotIndex){
-                let isActive = dotIndex === currentSlide;
-                dot.classList.toggle('is-active', isActive);
-                dot.setAttribute('aria-pressed', String(isActive));
-            });
-        }
+                slides.forEach(function(slide, slideIndex){
+                    let isActive = slideIndex === currentSlide;
+                    slide.classList.toggle('is-active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                });
 
-        function stopAutoplay() {
-            window.clearInterval(autoplayTimer);
-        }
+                dots.forEach(function(dot, dotIndex){
+                    let isActive = dotIndex === currentSlide;
+                    dot.classList.toggle('is-active', isActive);
+                    dot.setAttribute('aria-pressed', String(isActive));
+                });
+            }
 
-        function startAutoplay() {
-            stopAutoplay();
+            function stopAutoplay() {
+                window.clearInterval(autoplayTimer);
+            }
 
-            if (!reduceMotion) {
+            function startAutoplay() {
+                stopAutoplay();
+
+                if (
+                    reduceMotion ||
+                    slides.length <= 1 ||
+                    mainSlider.matches(':hover') ||
+                    mainSlider.contains(document.activeElement)
+                ) {
+                    return;
+                }
+
                 autoplayTimer = window.setInterval(function(){
                     showSlide(currentSlide + 1);
                 }, 5000);
             }
-        }
 
-        mainSlider.querySelector('.slider-prev').addEventListener('click', function(){
-            showSlide(currentSlide - 1);
-            startAutoplay();
-        });
-
-        mainSlider.querySelector('.slider-next').addEventListener('click', function(){
-            showSlide(currentSlide + 1);
-            startAutoplay();
-        });
-
-        dots.forEach(function(dot, index){
-            dot.addEventListener('click', function(){
-                showSlide(index);
-                startAutoplay();
-            });
-        });
-
-        mainSlider.addEventListener('mouseenter', stopAutoplay);
-        mainSlider.addEventListener('mouseleave', startAutoplay);
-        mainSlider.addEventListener('focusin', stopAutoplay);
-
-        mainSlider.addEventListener('focusout', function(event){
-            if (!mainSlider.contains(event.relatedTarget)) {
-                startAutoplay();
+            if (previous) {
+                previous.addEventListener('click', function(){
+                    showSlide(currentSlide - 1);
+                    startAutoplay();
+                });
             }
-        });
 
-        startAutoplay();
+            if (next) {
+                next.addEventListener('click', function(){
+                    showSlide(currentSlide + 1);
+                    startAutoplay();
+                });
+            }
+
+            dots.forEach(function(dot, index){
+                dot.addEventListener('click', function(){
+                    showSlide(index);
+                    startAutoplay();
+                });
+            });
+
+            mainSlider.addEventListener('mouseenter', stopAutoplay);
+            mainSlider.addEventListener('mouseleave', startAutoplay);
+            mainSlider.addEventListener('focusin', stopAutoplay);
+
+            mainSlider.addEventListener('focusout', function(event){
+                if (!mainSlider.contains(event.relatedTarget)) {
+                    startAutoplay();
+                }
+            });
+
+            showSlide(0);
+            startAutoplay();
+        }
     }
 
 
@@ -151,13 +168,8 @@ $(function(){
     // =====================================================
     async function loadCuratedProducts() {
         const curatedPaths = [
-            // NEW : PDP18 ~ PDP13
             ['pdp18.html', 'pdp17.html', 'pdp16.html', 'pdp15.html', 'pdp14.html', 'pdp13.html'],
-
-            // BEST : PDP12 ~ PDP07
             ['pdp12.html', 'pdp11.html', 'pdp10.html', 'pdp09.html', 'pdp08.html', 'pdp07.html'],
-
-            // POPULAR : PDP06 ~ PDP01
             ['pdp06.html', 'pdp05.html', 'pdp04.html', 'pdp03.html', 'pdp02.html', 'pdp01.html']
         ];
 
@@ -194,7 +206,7 @@ $(function(){
             }
         }
 
-        function createCuratedCard(product) {
+        function createCuratedCard(product, cardIndex) {
             const item = document.createElement('li');
 
             item.dataset.id = product.id;
@@ -223,6 +235,7 @@ $(function(){
             favorite.type = 'button';
             favorite.className = 'c-like like-btn';
             favorite.setAttribute('aria-label', '찜하기');
+            favorite.dataset.likeKey = 'main:curated:' + product.id + ':' + cardIndex;
 
             photo.append(link, favorite);
 
@@ -256,7 +269,6 @@ $(function(){
             price.className = 's-after';
             price.textContent = product.price;
 
-            // 수정: 사진 영역을 통째로 넣고 선언되지 않은 lineBreak 제거
             item.append(
                 photo,
                 brand,
@@ -277,12 +289,10 @@ $(function(){
 
             const cloneCount = 4;
 
-            // 마지막 4개 상품을 앞에 복제
             const prevClones = originalCards
                 .slice(-cloneCount)
                 .map(card => card.cloneNode(true));
 
-            // 첫 4개 상품을 뒤에 복제
             const nextClones = originalCards
                 .slice(0, cloneCount)
                 .map(card => card.cloneNode(true));
@@ -326,7 +336,6 @@ $(function(){
                 return cardWidth + gap;
             }
 
-            // 원본 첫 번째 상품 위치에 맞춤
             function setPosition() {
                 const step = getStep();
 
@@ -351,13 +360,11 @@ $(function(){
                     scrollLeft: target
                 }, 350, function() {
 
-                    // 6번째 다음은 첫 번째로 연결
                     if (currentIndex >= originalCards.length) {
                         currentIndex = 0;
                         viewport.scrollLeft = step * cloneCount;
                     }
 
-                    // 첫 번째 이전은 6번째로 연결
                     if (currentIndex < 0) {
                         currentIndex = originalCards.length - 1;
                         viewport.scrollLeft = step * (cloneCount + currentIndex);
@@ -375,7 +382,6 @@ $(function(){
                 move(1);
             });
 
-            // 숨겨진 탭이 열릴 때 위치 재계산
             $(viewport).on('carousel:refresh', setPosition);
             $(window).on('resize', setPosition);
 
@@ -393,16 +399,15 @@ $(function(){
                 curatedPaths[i].map(getCuratedProduct)
             );
 
-            products.forEach(function(product) {
+            products.forEach(function(product, index) {
                 if (product) {
-                    list.appendChild(createCuratedCard(product));
+                    list.appendChild(createCuratedCard(product, index));
                 }
             });
 
             setupCuratedCarousel(list);
         }
 
-        // 새로 생성된 상품 찜 상태 반영
         if (window.NuruLike) {
             window.NuruLike.refresh();
         }
@@ -478,35 +483,9 @@ $(function(){
     // =====================================================
     async function loadCatalogProducts() {
         const catalogPaths = [
-            // TOP
-            [
-                'pdp01.html',
-                'pdp05.html',
-                'pdp09.html',
-                'pdp10.html',
-                'pdp17.html',
-                'pdp08.html'
-            ],
-
-            // BOTTOM
-            [
-                'pdp11.html',
-                'pdp14.html',
-                'pdp15.html',
-                'pdp16.html',
-                'pdp18.html',
-                'pdp13.html'
-            ],
-
-            // OUTER
-            [
-                'pdp02.html',
-                'pdp03.html',
-                'pdp04.html',
-                'pdp06.html',
-                'pdp07.html',
-                'pdp12.html'
-            ]
+            ['pdp01.html', 'pdp05.html', 'pdp09.html', 'pdp10.html', 'pdp17.html', 'pdp08.html'],
+            ['pdp11.html', 'pdp14.html', 'pdp15.html', 'pdp16.html', 'pdp18.html', 'pdp13.html'],
+            ['pdp02.html', 'pdp03.html', 'pdp04.html', 'pdp06.html', 'pdp07.html', 'pdp12.html']
         ];
 
         const lists = document.querySelectorAll('.catalog-grid');
@@ -535,9 +514,7 @@ $(function(){
                     price: pdp.dataset.price,
                     image: pdp.dataset.img,
                     link: pdp.dataset.link || path,
-                    colors: (pdp.dataset.colors || '')
-                        .split(',')
-                        .filter(Boolean)
+                    colors: (pdp.dataset.colors || '').split(',').filter(Boolean)
                 };
 
             } catch (error) {
@@ -546,7 +523,7 @@ $(function(){
             }
         }
 
-        function createProductCard(product) {
+        function createProductCard(product, cardIndex) {
             const item = document.createElement('li');
             item.className = 'catalog-item';
 
@@ -568,11 +545,11 @@ $(function(){
             image.loading = 'lazy';
             photo.appendChild(image);
 
-            // 찜 버튼
             const favorite = document.createElement('button');
             favorite.type = 'button';
             favorite.className = 'catalog-favorite like-btn';
             favorite.setAttribute('aria-label', '찜하기');
+            favorite.dataset.likeKey = 'main:catalog:' + product.id + ':' + cardIndex;
             photo.appendChild(favorite);
 
             const brand = document.createElement('span');
@@ -598,7 +575,6 @@ $(function(){
 
             item.append(photo, brand, colors, name, price);
 
-            // 상품 카드 클릭 시 해당 PDP로 이동
             item.addEventListener('click', function(event) {
                 if (event.target.closest('button')) return;
                 window.location.href = product.link;
@@ -618,18 +594,16 @@ $(function(){
                 catalogPaths[categoryIndex].map(getProduct)
             );
 
-            products.forEach(function(product) {
+            products.forEach(function(product, index) {
                 if (!product) return;
-                list.appendChild(createProductCard(product));
+                list.appendChild(createProductCard(product, index));
             });
         }
 
-        // 새로 생성된 상품 카드에 찜 상태 반영
         if (window.NuruLike) {
             window.NuruLike.refresh();
         }
 
-        // PDP 18개를 모두 불러온 뒤 룩북 생성
         catalogProducts = await Promise.all(
             Array.from({ length: 18 }, function(_, index) {
                 return getProduct('pdp' + String(index + 1).padStart(2, '0') + '.html');
@@ -641,10 +615,10 @@ $(function(){
         if (window.renderLookbook) {
             window.renderLookbook();
         }
+        window.catalogProducts = catalogProducts;
     }
 
     loadCatalogProducts();
-
 
 
     // =====================================================
@@ -653,411 +627,323 @@ $(function(){
     let reviewCarousel = document.querySelector('.review-carousel');
 
     if (reviewCarousel) {
+
+        function removeReviewPostIndicators() {
+            reviewCarousel.querySelectorAll('.post-indicator')
+                .forEach(function(icon) {
+                    icon.remove();
+                });
+        }
+
+        removeReviewPostIndicators();
+
+        const reviewObserver = new MutationObserver(removeReviewPostIndicators);
+
+        reviewObserver.observe(reviewCarousel, {
+            childList: true,
+            subtree: true
+        });
+
         let reviewViewport = reviewCarousel.querySelector('.review-viewport');
         let reviewTrack = reviewCarousel.querySelector('.review-grid');
 
-        // 실제 PDP 리뷰 데이터 7개
-        const reviewData = [
-            {
-                pdp: '02',
-                title: '옷 너무 귀여워요ㅠㅠ',
-                excerpt: '박음질도 튼튼하고 촉감도 까슬거리지 않아 다른 컬러도 살까 고민 중입니다!',
-                photos: [
-                    './img/pdp02/rm-sum01.jpg',
-                    './img/pdp02/rm-sum02.jpg'
-                ]
-            },
-            {
-                pdp: '03',
-                title: '옷 너무 귀여워요ㅠㅠ',
-                excerpt: '글씨 포인트도 힙하고 촉감도 부들부들해서 다른 컬러도 살까 고민 중입니다!',
-                photos: [
-                    './img/pdp03/rm-sum01.jpg',
-                    './img/pdp03/rm-sum04.jpg'
-                ]
-            },
-            {
-                pdp: '04',
-                title: '옷 너무 시크하고 예쁜데요?',
-                excerpt: '휘뚜루 마뚜루 입기도 힙하고요',
-                photos: [
-                    './img/pdp04/rm-sum01.jpg',
-                    './img/pdp04/rm-sum02.jpg'
-                ]
-            },
-            {
-                pdp: '07',
-                title: '입고 나가면 많이 튈까봐 걱정했는데',
-                excerpt: '아니네요 너무 예뻐요',
-                photos: [
-                    './img/pdp07/rm-sum01.jpg',
-                    './img/pdp07/rm-sum02.jpg'
-                ]
-            },
-            {
-                pdp: '15',
-                title: '가죽자켓에 매칭하려고 샀는데',
-                excerpt: '미니하고 이쁜데요?',
-                photos: [
-                    './img/pdp15/rm-sum01.jpg',
-                    './img/pdp15/rm-sum02.jpg'
-                ]
-            },
-            {
-                pdp: '16',
-                title: '각선미 너무 예쁜데요?',
-                excerpt: '강제 여리여리 동참이에요',
-                photos: [
-                    './img/pdp16/rm-sum01.jpg',
-                    './img/pdp16/rm-sum02.jpg'
-                ]
-            },
-            {
-                pdp: '18',
-                title: '핏 되게 예뻐요',
-                excerpt: '부해보이는걸 덜어줘요',
-                photos: [
-                    './img/pdp18/rm-sum01.jpg',
-                    './img/pdp18/rm-sum02.jpg'
-                ]
-            }
-        ];
+        if (reviewViewport && reviewTrack) {
 
-        // 기존 HTML 리뷰 카드 4개를 기본 템플릿으로 사용
-        let reviewCards = Array.from(reviewTrack.children);
+            const reviewData = [
+                {
+                    pdp: '02',
+                    title: '옷 너무 귀여워요ㅠㅠ',
+                    excerpt: '색이 많이 진할까봐 걱정했는데 생각보다 괜찮고 기장도 딱 예쁩니다 잘 입을게요!',
+                    photos: ['./img/pdp02/rm-sum01.jpg', './img/pdp02/rm-sum02.jpg']
+                },
+                {
+                    pdp: '03',
+                    title: '색깔 완전 예뻐요',
+                    excerpt: '화면이랑 실물이랑 똑같아요! 촉감도 부들부들해서 다른 컬러도 살까 고민 중입니다!',
+                    photos: ['./img/pdp03/rm-sum01.jpg', './img/pdp03/rm-sum04.jpg']
+                },
+                {
+                    pdp: '04',
+                    title: '옷 너무 시크하고 예쁜데요?',
+                    excerpt: '휘뚜루 마뚜루 입기도 힙하고요',
+                    photos: ['./img/pdp04/rm-sum01.jpg', './img/pdp04/rm-sum02.jpg']
+                },
+                {
+                    pdp: '07',
+                    title: '입고 나가면 많이 튈까봐 걱정했는데',
+                    excerpt: '아니네요 너무 예뻐요',
+                    photos: ['./img/pdp07/rm-sum01.jpg', './img/pdp07/rm-sum02.jpg']
+                },
+                {
+                    pdp: '15',
+                    title: '가죽자켓에 매칭하려고 샀는데',
+                    excerpt: '미니하고 이쁜데요?',
+                    photos: ['./img/pdp15/rm-sum01.jpg', './img/pdp15/rm-sum02.jpg']
+                },
+                {
+                    pdp: '16',
+                    title: '각선미 너무 예쁜데요?',
+                    excerpt: '강제 여리여리 동참이에요',
+                    photos: ['./img/pdp16/rm-sum01.jpg', './img/pdp16/rm-sum02.jpg']
+                },
+                {
+                    pdp: '18',
+                    title: '핏 되게 예뻐요',
+                    excerpt: '부해보이는걸 덜어줘요',
+                    photos: ['./img/pdp18/rm-sum01.jpg', './img/pdp18/rm-sum02.jpg']
+                }
+            ];
 
-        if (reviewCards.length >= 4) {
+            let reviewCards = Array.from(reviewTrack.children);
 
-            // 카드가 7개가 되도록 나머지 3개 생성
-            for (let i = reviewCards.length; i < reviewData.length; i++) {
-                let template = reviewCards[i % 4];
-                reviewTrack.appendChild(template.cloneNode(true));
-            }
+            if (reviewCards.length >= 4) {
 
-            // 실제 카드 7개에 리뷰 정보 적용
-            let originalCards = Array.from(reviewTrack.children)
-                .slice(0, reviewData.length);
-
-            reviewData.forEach(function(review, index) {
-                let card = originalCards[index];
-
-                if (!card) return;
-
-                card.dataset.reviewPdp = review.pdp;
-
-                // 메인 큰 사진
-                let mainImage = card.querySelector('.review-photo img');
-
-                if (mainImage) {
-                    mainImage.src = review.photos[0];
-                    mainImage.alt = 'PDP' + review.pdp + ' 고객 리뷰 사진';
+                for (let i = reviewCards.length; i < reviewData.length; i++) {
+                    let template = reviewCards[i % 4];
+                    reviewTrack.appendChild(template.cloneNode(true));
                 }
 
-                // 작은 사진 2장
-                let smallImages = Array.from(
-                    card.querySelectorAll('.review-products img')
-                );
+                let originalCards = Array.from(reviewTrack.children)
+                    .slice(0, reviewData.length);
 
-                if (smallImages.length >= 2) {
-                    // 두 번째 사진
-                    smallImages[0].src =
-                        review.photos[1] || review.photos[0];
-
-                    // 세 번째 사진
-                    // 사진이 부족하면 첫 번째 사진 재사용
-                    smallImages[1].src =
-                        review.photos[2] || review.photos[0];
-
-                    smallImages.forEach(function(image) {
-                        image.alt = 'PDP' + review.pdp + ' 리뷰 사진';
-                        image.style.display = '';
-                    });
-
-                    // 기존 세 번째 이미지가 있다면 숨김
-                    if (smallImages[2]) {
-                        smallImages[2].style.display = 'none';
-                    }
-                }
-
-                // 작은 사진 2장 이후 남은 사진 수
-                let moreCount = Math.max(0, review.photos.length - 2);
-                let moreLabel = card.querySelector('.review-products span');
-
-                if (moreLabel) {
-                    moreLabel.textContent = '+' + moreCount;
-                }
-
-                // 리뷰 제목과 내용
-                let title = card.querySelector('.review-title');
-                let excerpt = card.querySelector('.review-excerpt');
-
-                if (title) {
-                    title.textContent = review.title;
-                }
-
-                if (excerpt) {
-                    excerpt.textContent = review.excerpt;
-                }
-
-                // 카드 클릭 및 키보드 접근 설정
-                card.style.cursor = 'pointer';
-                card.setAttribute('role', 'link');
-                card.setAttribute('tabindex', '0');
-                card.setAttribute(
-                    'aria-label',
-                    'PDP' + review.pdp + ' 상품 리뷰 보기'
-                );
-            });
-
-            // 각 PDP에서 브랜드명 가져오기
-            Promise.all(
-                reviewData.map(async function(review) {
-                    try {
-                        let response = await fetch('pdp' + review.pdp + '.html');
-
-                        if (!response.ok) {
-                            throw new Error('PDP' + review.pdp + ' 로드 실패');
-                        }
-
-                        let html = await response.text();
-                        let doc = new DOMParser().parseFromString(
-                            html,
-                            'text/html'
-                        );
-
-                        let pdp = doc.querySelector('.product-detail');
-
-                        return {
-                            pdp: review.pdp,
-                            brand: pdp ? pdp.dataset.brand || '' : ''
-                        };
-
-                    } catch (error) {
-                        console.error('리뷰 상품 정보:', error);
-                        return {
-                            pdp: review.pdp,
-                            brand: ''
-                        };
-                    }
-                })
-            ).then(function(brands) {
-                brands.forEach(function(item) {
-                    let card = originalCards.find(function(card) {
-                        return card.dataset.reviewPdp === item.pdp;
-                    });
+                reviewData.forEach(function(review, index) {
+                    let card = originalCards[index];
 
                     if (!card) return;
 
-                    let brandElement = card.querySelector('.review-brand');
+                    card.dataset.reviewPdp = review.pdp;
 
-                    if (brandElement && item.brand) {
-                        brandElement.textContent = '스타일 BY ' + item.brand;
+                    let mainImage = card.querySelector('.review-photo img');
+
+                    if (mainImage) {
+                        mainImage.src = review.photos[0];
+                        mainImage.alt = 'PDP' + review.pdp + ' 고객 리뷰 사진';
+                    }
+
+                    let smallImages = Array.from(
+                        card.querySelectorAll('.review-products img')
+                    );
+
+                    if (smallImages.length >= 2) {
+                        smallImages[0].src = review.photos[1] || review.photos[0];
+                        smallImages[1].src = review.photos[2] || review.photos[0];
+
+                        smallImages.forEach(function(image) {
+                            image.alt = 'PDP' + review.pdp + ' 리뷰 사진';
+                            image.style.display = '';
+                        });
+
+                        if (smallImages[2]) {
+                            smallImages[2].style.display = 'none';
+                        }
+                    }
+
+                    let moreCount = Math.max(0, review.photos.length - 2);
+                    let moreLabel = card.querySelector('.review-products span');
+
+                    if (moreLabel) {
+                        moreLabel.textContent = '+' + moreCount;
+                    }
+
+                    let title = card.querySelector('.review-title');
+                    let excerpt = card.querySelector('.review-excerpt');
+
+                    if (title) title.textContent = review.title;
+                    if (excerpt) excerpt.textContent = review.excerpt;
+
+                    card.style.cursor = 'pointer';
+                    card.setAttribute('role', 'link');
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('aria-label', 'PDP' + review.pdp + ' 상품 리뷰 보기');
+                });
+
+                // 각 PDP에서 브랜드명 가져오기
+                Promise.all(
+                    reviewData.map(async function(review) {
+                        try {
+                            let response = await fetch('pdp' + review.pdp + '.html');
+
+                            if (!response.ok) {
+                                throw new Error('PDP' + review.pdp + ' 로드 실패');
+                            }
+
+                            let html = await response.text();
+                            let doc = new DOMParser().parseFromString(html, 'text/html');
+                            let pdp = doc.querySelector('.product-detail');
+
+                            return {
+                                pdp: review.pdp,
+                                brand: pdp ? pdp.dataset.brand || '' : ''
+                            };
+
+                        } catch (error) {
+                            console.error('리뷰 상품 정보:', error);
+
+                            return {
+                                pdp: review.pdp,
+                                brand: ''
+                            };
+                        }
+                    })
+                ).then(function(brands) {
+                    brands.forEach(function(item) {
+                        let card = originalCards.find(function(card) {
+                            return card.dataset.reviewPdp === item.pdp;
+                        });
+
+                        if (!card) return;
+
+                        let brandElement = card.querySelector('.review-brand');
+
+                        if (brandElement && item.brand) {
+                            brandElement.textContent = '스타일 BY ' + item.brand;
+                        }
+                    });
+                });
+
+                reviewTrack.addEventListener('click', function(event) {
+                    let card = event.target.closest('.review-item');
+
+                    if (!card || !reviewTrack.contains(card)) return;
+
+                    let pdp = card.dataset.reviewPdp;
+
+                    if (pdp) {
+                        window.location.href = 'pdp' + pdp + '.html';
                     }
                 });
-            });
-        }
 
-        // 리뷰 카드 클릭 시 해당 PDP로 이동
-        reviewTrack.addEventListener('click', function(event) {
-            let card = event.target.closest('.review-item');
+                reviewTrack.addEventListener('keydown', function(event) {
+                    let card = event.target.closest('.review-item');
 
-            if (!card || !reviewTrack.contains(card)) return;
+                    if (!card || !card.dataset.reviewPdp) return;
 
-            let pdp = card.dataset.reviewPdp;
-
-            if (pdp) {
-                window.location.href = 'pdp' + pdp + '.html';
-            }
-        });
-
-        // 키보드 Enter / Space로 리뷰 이동
-        reviewTrack.addEventListener('keydown', function(event) {
-            let card = event.target.closest('.review-item');
-
-            if (!card || !card.dataset.reviewPdp) return;
-
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                window.location.href =
-                    'pdp' + card.dataset.reviewPdp + '.html';
-            }
-        });
-
-        // 원본 리뷰 7개
-        let originalCards = Array.from(reviewTrack.children)
-            .slice(0, reviewData.length);
-
-        let originalCount = originalCards.length;
-
-        let currentIndex = 0;
-        let timer = null;
-        let resizeTimer = null;
-        let isPaused = false;
-        let visibleCount = 3;
-
-        // 페이지 표시 점 생성
-        let pagination = document.createElement('div');
-        pagination.className = 'review-pagination';
-        pagination.setAttribute('aria-label', '리뷰 페이지');
-
-        let dots = [];
-
-        for (let i = 0; i < originalCount; i++) {
-            let dot = document.createElement('button');
-
-            dot.type = 'button';
-            dot.className = 'review-dot';
-            dot.setAttribute('aria-label', (i + 1) + '번째 리뷰');
-
-            dot.addEventListener('click', function() {
-                currentIndex = i;
-                setPosition(true);
-            });
-
-            pagination.appendChild(dot);
-            dots.push(dot);
-        }
-
-        reviewViewport.insertAdjacentElement('afterend', pagination);
-
-        function getVisibleCount() {
-            if (window.innerWidth <= 600) return 2;
-            return 3;
-        }
-
-        // 페이지 표시
-        function updateReviewIndicators() {
-            let activeIndex = currentIndex % originalCount;
-
-            dots.forEach(function(dot, index) {
-                dot.classList.toggle('active', index === activeIndex);
-
-                dot.setAttribute(
-                    'aria-current',
-                    index === activeIndex ? 'true' : 'false'
-                );
-            });
-        }
-
-        // 캐러셀 위치 설정
-        function setPosition(animate) {
-            let firstCard = reviewTrack.querySelector('.review-item');
-
-            if (!firstCard) return;
-
-            let cardWidth = firstCard.getBoundingClientRect().width;
-            let gap = parseFloat(getComputedStyle(reviewTrack).gap) || 0;
-            let moveDistance = cardWidth + gap;
-
-            reviewTrack.style.transition = animate ? '' : 'none';
-
-            reviewTrack.style.transform =
-                'translateX(-' + (currentIndex * moveDistance) + 'px)';
-
-            updateReviewIndicators();
-        }
-
-        // 자동 재생
-        function startReviewAutoPlay() {
-            clearInterval(timer);
-
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                return;
-            }
-
-            timer = setInterval(function() {
-                if (!isPaused) {
-                    moveReview();
-                }
-            }, 3000);
-        }
-
-        // 한 칸씩 이동
-        function moveReview() {
-            if (isPaused) return;
-
-            currentIndex++;
-            setPosition(true);
-        }
-
-        // 화면 크기 변경 시 복제 카드 재설정
-        function rebuildReviewCarousel() {
-            clearInterval(timer);
-
-            reviewTrack.querySelectorAll('[data-review-clone="true"]')
-                .forEach(function(card) {
-                    card.remove();
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        window.location.href = 'pdp' + card.dataset.reviewPdp + '.html';
+                    }
                 });
 
-            visibleCount = getVisibleCount();
-            currentIndex = 0;
+                let originalCount = originalCards.length;
+                let currentIndex = 0;
+                let timer = null;
+                let resizeTimer = null;
+                let isPaused = false;
+                let visibleCount = 3;
 
-            // 화면에 보이는 개수만큼 첫 카드를 뒤에 복제
-            for (let i = 0; i < Math.min(visibleCount, originalCount); i++) {
-                let clone = originalCards[i].cloneNode(true);
-
-                clone.setAttribute('data-review-clone', 'true');
-                clone.setAttribute('aria-hidden', 'true');
-
-                reviewTrack.appendChild(clone);
-            }
-
-            setPosition(false);
-
-            reviewTrack.offsetHeight;
-            reviewTrack.style.transition = '';
-
-            startReviewAutoPlay();
-        }
-
-        // 마지막 리뷰 다음에는 처음으로 연결
-        reviewTrack.addEventListener('transitionend', function(event) {
-            if (event.target !== reviewTrack) return;
-
-            if (currentIndex >= originalCount) {
-                currentIndex = 0;
-                setPosition(false);
-
-                reviewTrack.offsetHeight;
-                reviewTrack.style.transition = '';
-            }
-        });
-
-        // 마우스를 올리면 일시정지
-        reviewViewport.addEventListener('mouseenter', function() {
-            isPaused = true;
-        });
-
-        reviewViewport.addEventListener('mouseleave', function() {
-            isPaused = false;
-        });
-
-        // 키보드 포커스 시 일시정지
-        reviewCarousel.addEventListener('focusin', function() {
-            isPaused = true;
-        });
-
-        reviewCarousel.addEventListener('focusout', function() {
-            setTimeout(function() {
-                isPaused = reviewCarousel.contains(document.activeElement);
-            }, 0);
-        });
-
-        // 화면 크기 변경 대응
-        window.addEventListener('resize', function() {
-            clearTimeout(resizeTimer);
-
-            resizeTimer = setTimeout(function() {
-                if (visibleCount !== getVisibleCount()) {
-                    rebuildReviewCarousel();
-                } else {
-                    setPosition(false);
+                function getVisibleCount() {
+                    return window.innerWidth <= 600 ? 2 : 3;
                 }
-            }, 150);
-        });
 
-        // 최초 실행
-        rebuildReviewCarousel();
+                function setPosition(animate) {
+                    let firstCard = reviewTrack.querySelector('.review-item');
+
+                    if (!firstCard) return;
+
+                    let cardWidth = firstCard.getBoundingClientRect().width;
+                    let gap = parseFloat(getComputedStyle(reviewTrack).gap) || 0;
+                    let moveDistance = cardWidth + gap;
+
+                    reviewTrack.style.transition = animate ? '' : 'none';
+                    reviewTrack.style.transform =
+                        'translateX(-' + (currentIndex * moveDistance) + 'px)';
+                }
+
+                function startReviewAutoPlay() {
+                    clearInterval(timer);
+
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        return;
+                    }
+
+                    timer = setInterval(function() {
+                        if (!isPaused) {
+                            moveReview();
+                        }
+                    }, 3000);
+                }
+
+                function moveReview() {
+                    if (isPaused) return;
+
+                    currentIndex++;
+                    setPosition(true);
+                }
+
+                function rebuildReviewCarousel() {
+                    clearInterval(timer);
+
+                    visibleCount = getVisibleCount();
+                    currentIndex = 0;
+
+                    reviewTrack.querySelectorAll('[data-review-clone="true"]')
+                        .forEach(function(clone) {
+                            clone.remove();
+                        });
+
+                    for (let i = 0; i < Math.min(visibleCount, originalCount); i++) {
+                        let clone = originalCards[i].cloneNode(true);
+
+                        clone.setAttribute('data-review-clone', 'true');
+                        clone.setAttribute('aria-hidden', 'true');
+
+                        reviewTrack.appendChild(clone);
+                    }
+
+                    setPosition(false);
+
+                    reviewTrack.offsetHeight;
+                    reviewTrack.style.transition = '';
+
+                    startReviewAutoPlay();
+                }
+
+                // 마지막 리뷰 다음에는 처음으로 연결
+                reviewTrack.addEventListener('transitionend', function(event) {
+                    if (event.target !== reviewTrack) return;
+
+                    if (currentIndex >= originalCount) {
+                        currentIndex = 0;
+                        setPosition(false);
+
+                        reviewTrack.offsetHeight;
+                        reviewTrack.style.transition = '';
+                    }
+                });
+
+                reviewViewport.addEventListener('mouseenter', function() {
+                    isPaused = true;
+                });
+
+                reviewViewport.addEventListener('mouseleave', function() {
+                    isPaused = false;
+                });
+
+                reviewCarousel.addEventListener('focusin', function() {
+                    isPaused = true;
+                });
+
+                reviewCarousel.addEventListener('focusout', function() {
+                    setTimeout(function() {
+                        isPaused = reviewCarousel.contains(document.activeElement);
+                    }, 0);
+                });
+
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimer);
+
+                    resizeTimer = setTimeout(function() {
+                        if (visibleCount !== getVisibleCount()) {
+                            rebuildReviewCarousel();
+                        } else {
+                            setPosition(false);
+                        }
+                    }, 150);
+                });
+
+                rebuildReviewCarousel();
+            }
+        }
     }
 
 
@@ -1071,15 +957,25 @@ $(function(){
         let lookbookPageLabel = document.querySelector('.lookbook-page');
         let lookbookPrevious = document.querySelector('.lookbook-prev');
         let lookbookNext = document.querySelector('.lookbook-next');
+        let lookbookNote = document.querySelector('.lookbook-note');
+
         let currentLookbookPage = 0;
 
         let lookbookSets = [
-            { note: '일상을 물들이는 무드, 가볍게 걸치는 오늘의 일상' },
-            { note: '이번 주의 새로운 조합으로 완성하는 편안한 스타일' },
-            { note: '느린 계절의 색과 질감을 담은 데일리 룩' }
+            {
+                note: '일상을 물들이는 무드, 가볍게 걸치는 오늘의 일상',
+                image: './img/lookbook_md.jpg'
+            },
+            {
+                note: '이번 주의 새로운 조합으로 완성하는 편안한 스타일',
+                image: './img/lookbook_weekly.jpg'
+            },
+            {
+                note: '느린 계절의 색과 질감을 담은 데일리 룩',
+                image: './img/lookbook_vibe.jpg'
+            }
         ];
 
-        // 첫 화면 3개는 탭마다 겹치지 않게 우선 배정
         const firstPicks = [
             [0, 1, 2],
             [3, 4, 5],
@@ -1099,16 +995,19 @@ $(function(){
         function updateLookbookPage() {
             let pageCount = lookbookTrack.children.length;
 
+            if (pageCount === 0) return;
+
             lookbookTrack.style.transform =
                 'translateX(-' + currentLookbookPage * 100 + '%)';
 
-            lookbookPageLabel.textContent =
-                (currentLookbookPage + 1) + ' / ' + pageCount;
+            if (lookbookPageLabel) {
+                lookbookPageLabel.textContent =
+                    (currentLookbookPage + 1) + ' / ' + pageCount;
+            }
 
-            lookbookPrevious.disabled = false;
-            lookbookNext.disabled = false;
+            if (lookbookPrevious) lookbookPrevious.disabled = false;
+            if (lookbookNext) lookbookNext.disabled = false;
         }
-
 
         function renderLookbookSet(setIndex) {
             if (lookbookProducts.length < 9) return;
@@ -1120,7 +1019,6 @@ $(function(){
             currentLookbookPage = 0;
             lookbookTrack.innerHTML = '';
 
-            // 탭 활성화 상태 변경
             lookbookTabs.forEach(function(tab, tabIndex) {
                 let isActive = tabIndex === setIndex;
 
@@ -1128,35 +1026,35 @@ $(function(){
                 tab.setAttribute('aria-pressed', String(isActive));
             });
 
-            document.querySelector('.lookbook-note').textContent =
-                lookbookSet.note;
+            if (lookbookNote) {
+                lookbookNote.textContent = lookbookSet.note;
+            }
+            let featureImage = document.querySelector('.lookbook-feature img');
 
-            // 탭별 첫 3개 상품 지정
+            if (featureImage) {
+                featureImage.src = lookbookSet.image;
+            }
+
             let firstThree = firstPicks[setIndex].map(function(index) {
                 return lookbookProducts[index];
             });
 
-            // 왼쪽 배너 클릭 시 첫 번째 상품 상세 페이지로 이동
             let feature = document.querySelector('.lookbook-feature');
 
             if (feature && firstThree[0]) {
                 feature.href = firstThree[0].link;
             }
 
-            // 첫 3개의 배열 위치를 제외한 나머지 상품
             let excludedIndexes = firstPicks[setIndex];
 
             let remaining = lookbookProducts.filter(function(item, index) {
                 return !excludedIndexes.includes(index);
             });
 
-            // 나머지 상품 섞기
             remaining.sort(() => Math.random() - 0.5);
 
-            // 첫 3개 + 랜덤 6개 = 총 9개
             let selectedProducts = firstThree.concat(remaining.slice(0, 6));
 
-            // 3개씩 한 세트, 총 3페이지 생성
             for (let pageIndex = 0; pageIndex < 3; pageIndex++) {
                 let slide = document.createElement('div');
                 slide.className = 'lookbook-slide';
@@ -1184,7 +1082,6 @@ $(function(){
                     let photo = document.createElement('div');
                     photo.className = 'lookbook-pick-photo';
 
-                    // 상품 이미지 클릭 시 상세 페이지 이동
                     let productLink = document.createElement('a');
                     productLink.href = item.link;
                     productLink.className = 'lookbook-product-link';
@@ -1192,11 +1089,11 @@ $(function(){
 
                     photo.appendChild(productLink);
 
-                    // 오른쪽 상품 하트
                     let favorite = document.createElement('button');
                     favorite.type = 'button';
                     favorite.className = 'lookbook-pick-favorite like-btn';
                     favorite.setAttribute('aria-label', '찜하기');
+                    favorite.dataset.likeKey = 'main:lookbook:' + setIndex + ':' + pageIndex + ':' + pickIndex + ':' + item.id;
 
                     photo.appendChild(favorite);
                     pick.appendChild(photo);
@@ -1230,14 +1127,12 @@ $(function(){
                 lookbookTrack.appendChild(slide);
             }
 
-            // 새로 생성된 룩북 상품 찜 상태 반영
             if (window.NuruLike) {
                 window.NuruLike.refresh();
             }
 
             updateLookbookPage();
         }
-
 
         window.renderLookbook = function() {
             lookbookProducts = catalogProducts.filter(Boolean);
@@ -1253,30 +1148,38 @@ $(function(){
             });
         });
 
-        lookbookPrevious.addEventListener('click', function() {
-            let pageCount = lookbookTrack.children.length;
+        if (lookbookPrevious) {
+            lookbookPrevious.addEventListener('click', function() {
+                let pageCount = lookbookTrack.children.length;
 
-            currentLookbookPage =
-                (currentLookbookPage - 1 + pageCount) % pageCount;
+                if (pageCount === 0) return;
 
-            updateLookbookPage();
-        });
+                currentLookbookPage =
+                    (currentLookbookPage - 1 + pageCount) % pageCount;
 
-        lookbookNext.addEventListener('click', function() {
-            let pageCount = lookbookTrack.children.length;
+                updateLookbookPage();
+            });
+        }
 
-            currentLookbookPage =
-                (currentLookbookPage + 1) % pageCount;
+        if (lookbookNext) {
+            lookbookNext.addEventListener('click', function() {
+                let pageCount = lookbookTrack.children.length;
 
-            updateLookbookPage();
-        });
+                if (pageCount === 0) return;
+
+                currentLookbookPage =
+                    (currentLookbookPage + 1) % pageCount;
+
+                updateLookbookPage();
+            });
+        }
     }
 
 
     // =====================================================
     // CURATED TAB MENU
     // =====================================================
-    tabbtn.click(function(){
+    tabbtn.on('click', function(){
         const index = $(this).index();
 
         $(this).addClass('active').siblings().removeClass('active');
@@ -1296,4 +1199,6 @@ $(function(){
     if (window.NuruLike) {
         window.NuruLike.refresh();
     }
+    
+
 });

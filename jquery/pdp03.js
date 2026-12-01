@@ -261,7 +261,7 @@
 
     var myReviews = [
       { rating: 5, color: '카키', size: 'FREE', author: '이**님',
-        text: '옷 너무 귀여워요ㅠㅠ 촉감도 부들부들해서 다른 컬러도 살까 고민 중입니다!',
+        text: '색깔 완전 예뻐요 촉감도 부들부들해서 다른 컬러도 살까 고민 중입니다!',
         photos: ['./img/pdp03/rm-sum01.jpg', './img/pdp03/rm-sum04.jpg'] },
       { rating: 5, color: '베이지',  size: 'FREE', author: '김**님',
         text: '베이지랑 카키 사이에서 고민했는데 베이지가 제 생각보다 괜찮고 기장도 딱 예쁩니다 잘 입을게요!',

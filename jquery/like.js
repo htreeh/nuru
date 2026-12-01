@@ -12,6 +12,7 @@
     'use strict';
 
     var KEY = 'nuru_wishlist';
+    var STATE_KEY = 'nuru_like_states';
 
     // 빈 하트 버튼 안에 넣는 SVG (외곽선은 CSS 에서 stroke, 채움은 aria-pressed="true" 일 때 fill)
     var HEART =
@@ -24,7 +25,8 @@
     function read() {
         try {
             var v = JSON.parse(localStorage.getItem(KEY));
-            return Array.isArray(v) ? v : [];
+            var list = Array.isArray(v) ? v : [];
+            return deduplicateList(list);
         } catch (e) {
             console.error('찜 목록을 불러오지 못했습니다.', e);
             return [];
@@ -32,11 +34,66 @@
     }
     function write(list) {
         try {
-            localStorage.setItem(KEY, JSON.stringify(list));
+            localStorage.setItem(KEY, JSON.stringify(deduplicateList(list)));
         } catch (e) {
             console.error('찜 목록을 저장하지 못했습니다.', e);
         }
     }
+
+    function deduplicateList(list) {
+        var seen = {};
+        var result = [];
+        for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (!seen[item.id]) {
+                seen[item.id] = true;
+                result.push(item);
+            }
+        }
+        return result;
+    }
+    function readStates() {
+    try {
+        var states = JSON.parse(localStorage.getItem(STATE_KEY));
+        return states && typeof states === 'object' ? states : {};
+    } catch (e) {
+        console.error('하트 상태를 불러오지 못했습니다.', e);
+        return {};
+    }
+}
+
+function writeStates(states) {
+    try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(states));
+    } catch (e) {
+        console.error('하트 상태를 저장하지 못했습니다.', e);
+    }
+}
+
+function getButtonKey(btn, item) {
+    if (btn.dataset.likeKey) return btn.dataset.likeKey;
+
+    // 상품 상세 페이지
+    if (btn.closest('.product-detail')) {
+        return 'detail:' + location.pathname;
+    }
+
+    // 찜 목록 페이지
+    if (btn.closest('#wishlist-grid')) {
+        return 'wishlist:' + item.id;
+    }
+
+    // 기본: 상품 ID와 버튼의 위치 조합
+    var allBtns = document.querySelectorAll('.like-btn');
+    var index = -1;
+    for (var i = 0; i < allBtns.length; i++) {
+        if (allBtns[i] === btn) {
+            index = i;
+            break;
+        }
+    }
+    return location.pathname + ':' + item.id + ':' + index;
+}
     function indexOf(list, productId) {
         for (var i = 0; i < list.length; i++) {
             if (list[i].id === productId) return i;
@@ -67,38 +124,59 @@
     /* 찜 추가/해제 (추가되면 true, 해제되면 false) */
     function toggle(item, btn) {
     var list = read();
+    var states = readStates();
     var i = indexOf(list, item.id);
+    var key = getButtonKey(btn, item);
 
-    // 현재 누른 버튼만 변경
-    var isPressed = btn.getAttribute('aria-pressed') === 'true';
-    var nextState = !isPressed;
+    var isPressed = !!(states[key] && states[key].pressed);
 
-    btn.setAttribute('aria-pressed', String(nextState));
-    btn.setAttribute('aria-label', nextState ? '찜 해제' : '찜하기');
+    // 찜 목록 페이지에서는 상품 삭제
+    if (btn.closest('#wishlist-grid')) {
+            if (i > -1) list.splice(i, 1);
 
-    if (nextState) {
-            // 이미 저장된 상품이면 추가하지 않음
-            if (i === -1) {
-                list.unshift(item);
-            }
-        } else {
-            // 같은 상품을 표시하는 다른 하트가 켜져 있는지 확인
-            var otherPressed = Array.from(
-                document.querySelectorAll('.like-btn[aria-pressed="true"]')
-            ).some(function(otherBtn) {
-                if (otherBtn === btn) return false;
-
-                var otherCard = otherBtn.closest('[data-id]');
-                return otherCard && otherCard.dataset.id === item.id;
+            Object.keys(states).forEach(function(stateKey) {
+                if (states[stateKey].id === item.id) {
+                    delete states[stateKey];
+                }
             });
 
-            // 다른 하트도 켜져 있다면 찜 목록 유지
+            write(list);
+            writeStates(states);
+            return false;
+        }
+
+        var nextState = !isPressed;
+
+        states[key] = {
+            id: item.id,
+            pressed: nextState
+        };
+
+        btn.setAttribute('aria-pressed', String(nextState));
+        btn.setAttribute('aria-label', nextState ? '찜 해제' : '찜하기');
+
+        if (nextState) {
+            if (i === -1) {
+                list.unshift(item);
+            } else {
+                // 이미 같은 ID가 있으면 최신 정보로 업데이트
+                list[i] = item;
+            }
+        } else {
+            var otherPressed = Object.keys(states).some(function(stateKey) {
+                return stateKey !== key &&
+                    states[stateKey].id === item.id &&
+                    states[stateKey].pressed === true;
+            });
+
             if (!otherPressed && i > -1) {
                 list.splice(i, 1);
             }
         }
 
         write(list);
+        writeStates(states);
+
         return nextState;
     }
 
@@ -110,9 +188,29 @@
     }
 
     function paint() {
-        var wishlist = read();
+    var wishlist = read();
+    var states = readStates();
 
-        document.querySelectorAll('[data-like-count]').forEach(function (el) {
+    document.querySelectorAll('.like-btn').forEach(function(btn) {
+        var card = btn.closest('[data-id]');
+        if (!card) return;
+
+        var item = { id: card.dataset.id };
+
+        var isPressed;
+
+        if (btn.closest('#wishlist-grid')) {
+                isPressed = true;
+            } else {
+                var key = getButtonKey(btn, item);
+                isPressed = !!(states[key] && states[key].pressed);
+            }
+
+            btn.setAttribute('aria-pressed', String(isPressed));
+            btn.setAttribute('aria-label', isPressed ? '찜 해제' : '찜하기');
+        });
+
+        document.querySelectorAll('[data-like-count]').forEach(function(el) {
             el.textContent = wishlist.length;
         });
     }
@@ -189,6 +287,7 @@
         if (!btn) {
         if (e.target.closest('#like-reset')) {
             write([]);
+            writeStates({});
 
             document.querySelectorAll('.like-btn').forEach(function(btn) {
                 btn.setAttribute('aria-pressed', 'false');
@@ -214,12 +313,19 @@
     });
 
     // 다른 탭/창에서 찜이 바뀌어도 반영
-    window.addEventListener('storage', function (e) {
-        if (e.key === KEY) refresh();
+    window.addEventListener('storage', function(e) {
+        if (e.key === KEY || e.key === STATE_KEY) refresh();
     });
 
     // 동적으로 생성된 상품 카드도 첫 화면에 찜 상태를 반영할 수 있게 공개
     window.NuruLike = { refresh: refresh, read: read };
+
+    // 페이지 로드 시 기존 데이터 중복 제거
+    var currentList = read();
+    var deduplicated = deduplicateList(currentList);
+    if (currentList.length !== deduplicated.length) {
+        write(deduplicated);
+    }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', refresh);

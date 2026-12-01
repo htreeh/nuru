@@ -191,7 +191,7 @@ $(document).ready(function() {
         }
 
         if (collection === 'banner02') {
-            return filtered.filter(p => [3, 9].includes(p.id));
+            return filtered.filter(p => [3].includes(p.id));
         }
 
         if (collection === 'banner03') {
