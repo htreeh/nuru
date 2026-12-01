@@ -11,7 +11,7 @@
       }
 
       .cls-3 {
-        font-family: Garamond, Garamond;
+        font-family: Garamond, Georgia, "Times New Roman", serif;
         font-size: 100px;
       }
 

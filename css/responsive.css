@@ -50,13 +50,13 @@
 
     .gnb .logo {
         top: 50%;
-        left: 52px;
+        left: 48px;
         transform: translateY(-50%);
     }
 
     .gnb .logo img {
         display: block;
-        width: 66px;
+        width: 72px;
         height: auto;
     }
 
@@ -95,6 +95,7 @@
     .icon-gnb > li {
         width: auto;
         height: 48px;
+        align-items: center;
         justify-content: flex-start;
         gap: 7px;
     }
@@ -802,7 +803,7 @@
     }
 
     .gnb .logo img {
-        width: 58px;
+        width: 68px;
     }
 
     .icon-gnb {
