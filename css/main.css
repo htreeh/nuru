@@ -510,12 +510,15 @@ html {
     }
     #contents-1 h1 p {
         display: inline-block;
-        font-family: 'Noto Sans KR', sans-serif;
         font-size: 18px;
-        font-weight: 300;
     }
     .typing-line {
         white-space: pre-line;
+    }
+    #contents-1 .typing-line {
+        font-family: 'Noto Sans KR', sans-serif;
+        font-weight: 300;
+        font-synthesis: none;
     }
     .typing-line.is-typing::after {
         display: inline-block;
