@@ -510,8 +510,9 @@ html {
     }
     #contents-1 h1 p {
         display: inline-block;
-        font-family: 'Dotum', '돋움', sans-serif;
+        font-family: 'Noto Sans KR', sans-serif;
         font-size: 18px;
+        font-weight: 300;
     }
     .typing-line {
         white-space: pre-line;
